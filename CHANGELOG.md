@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 — 2026-11-29
+
+- **Conformance vectors** in `spec/vectors/`: a valid Ed25519 receipt, a tampered one, one signed by a key
+  that is not in `allowed_signers`, and an HMAC receipt. `python3 spec/vectors/check.py` applies the four
+  expected verdicts, and a test runs it, so an independent implementation can be checked without reading
+  this package.
+
 ## 0.3.0 — 2026-11-29
 
 - **Ed25519 receipts via ssh-keygen**, verified against an `allowed_signers` file: the same signature

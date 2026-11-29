@@ -1,0 +1,26 @@
+{
+ "created": "2026-11-29T10:00:00Z",
+ "intent": {
+  "amount": 1170.0,
+  "currency": "BAM",
+  "invoice": "4471",
+  "task": "pay_invoice"
+ },
+ "intent_hash": "dc0962b8c88d4eba5ed4e27c173ae9236b7459d61a692e51daf01fe6a458fea4",
+ "prev_hash": "GENESIS",
+ "receipt_hash": "b495b6d45e8bea8c1f338fbadf7895a6bc5472ba975a80b88c447400919c6fd8",
+ "receipt_id": "conformance-0001",
+ "result": {
+  "observed_at": "2026-11-29T10:00:00Z",
+  "ok": true,
+  "probe_return": "1170.00"
+ },
+ "result_digest": "65229e406768ee96b59a5cff5c2f486a7aeb7413875e95c57d2bd9de7b158c21",
+ "sig": {
+  "alg": "ssh-ed25519",
+  "namespace": "proofgate-receipt",
+  "signer": "conformance",
+  "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgd/cF5+9sM/po1aE8VUtJZviOoR\n97xykHaxKr3MFu8l8AAAARcHJvb2ZnYXRlLXJlY2VpcHQAAAAAAAAABnNoYTUxMgAAAFMA\nAAALc3NoLWVkMjU1MTkAAABA8s/SiXYW9Qa3u2z4KOb4nB3wQq165HVXYUPku6fhaSwQtw\n9MyUGS2D9NGC9vTyIy9T4XmjMn4xAVeNZl+/4IAQ==\n-----END SSH SIGNATURE-----\n"
+ },
+ "v": "1"
+}
