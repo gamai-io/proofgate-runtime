@@ -1,7 +1,11 @@
-"""Signed receipts for evidence-first agent actions (stdlib only).
+"""Signed receipts for evidence-first agent actions.
 
-A receipt binds an intent to a result with SHA-256 digests. An optional
-HMAC-SHA256 signature makes it tamper-evident for parties that share a key.
+A receipt binds an intent to a result with SHA-256 digests. Two signature styles are supported:
+
+* **HMAC-SHA256** (default): tamper-evident for parties that share a secret, stdlib only.
+* **Ed25519 via ssh-keygen** (0.3.0): signed over the same `receipt_hash`, verified against an
+  `allowed_signers` file — the same primitive `gama-mandate` and SIGIL use, so a receipt signed here can be
+  checked by a verifier that knows nothing about this package.
 """
 from __future__ import annotations
 
@@ -14,6 +18,11 @@ from typing import Any
 
 VERSION = "1"
 ALG = "HMAC-SHA256"
+ED25519_ALG = "ssh-ed25519"
+
+
+class SignatureError(RuntimeError):
+    pass
 
 
 def canonical_json(obj: Any) -> str:
@@ -69,8 +78,21 @@ def make_receipt(intent: Any, result: Any, key: str | bytes | None = None,
     return receipt
 
 
+def sign_receipt_ed25519(receipt: dict, key_path: str, signer: str,
+                         namespace: str | None = None) -> dict:
+    """Sign `receipt_hash` with an SSH key; the signature travels inside the receipt."""
+    from . import ed25519
+    namespace = namespace or ed25519.NAMESPACE
+    if "receipt_hash" not in receipt:
+        raise SignatureError("receipt has no receipt_hash")
+    out = dict(receipt)
+    out["sig"] = {"alg": "ssh-ed25519", "signer": signer, "namespace": namespace,
+                  "value": ed25519.sign(str(receipt["receipt_hash"]), key_path, namespace)}
+    return out
+
+
 def verify_receipt(receipt: dict, key: str | bytes | None = None,
-                   require_signature: bool = True) -> dict:
+                   require_signature: bool = True, **kwargs) -> dict:
     """Verify hashes and, when present, the signature. Fail closed."""
     errors: list[str] = []
     if not isinstance(receipt, dict):
@@ -91,6 +113,20 @@ def verify_receipt(receipt: dict, key: str | bytes | None = None,
     if receipt.get("receipt_hash") != sha256_hex(core):
         errors.append("E_RECEIPT_HASH")
     signed = "sig" in receipt
+    if signed and (receipt.get("sig") or {}).get("alg") == "ssh-ed25519":
+        # Ed25519 receipts are verified against an allowed_signers file, not a shared secret
+        signers_path = kwargs.get("signers_path")
+        if not signers_path:
+            errors.append("E_NO_SIGNERS")
+        else:
+            from . import ed25519
+            sig = receipt.get("sig") or {}
+            if not ed25519.verify(str(receipt.get("receipt_hash", "")),
+                                  str(sig.get("signer") or ""), str(sig.get("value") or ""),
+                                  signers_path, str(sig.get("namespace") or ed25519.NAMESPACE)):
+                errors.append("E_SIGNATURE")
+        return {"valid": not errors, "signed": True, "errors": errors,
+                "receipt_hash": receipt.get("receipt_hash")}
     if require_signature and not signed:
         errors.append("E_UNSIGNED")
     if signed:

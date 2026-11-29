@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0 — 2026-11-29
+
+- **Ed25519 receipts via ssh-keygen**, verified against an `allowed_signers` file: the same signature
+  primitive `gama-mandate` and SIGIL use, so a receipt can be checked by a verifier that knows nothing about
+  this package. HMAC stays the default; a receipt signed with Ed25519 and verified without a signers file
+  fails closed (`E_NO_SIGNERS`).
+- `docs/INTEROP.md`: what the four receipt implementations in this stack share (JCS, SHA-256, SSHSIG over the
+  digest), what they do not (field schemas, namespace), and the order that removes the copies without
+  breaking anyone.
+- README version banner was two releases stale (0.2.0); it now matches the package.
+
+## 0.2.4 — 2026-11-29
+
+- Documentation only: the packaged README carries the shared stack block.
+
 ## 0.2.3 — 2026-11-29
 
 - Documentation only: removed the older one-line stack sentence that the shared block replaces, so the PyPI page shows one list instead of two.

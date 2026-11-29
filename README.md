@@ -20,7 +20,7 @@
 <!-- STACK:END -->
 
 **Evidence-first claim verification, signed receipts, and a lite injection guard for AI agents.**  
-[![PyPI](https://img.shields.io/pypi/v/proofgate-runtime.svg)](https://pypi.org/project/proofgate-runtime/) v0.2.0 · Python 3.10+ · stdlib only · Apache-2.0
+[![PyPI](https://img.shields.io/pypi/v/proofgate-runtime.svg)](https://pypi.org/project/proofgate-runtime/) v0.3.0 · Python 3.10+ · stdlib (+ ssh-keygen for Ed25519 receipts) · Apache-2.0
 
 Agent says "done". ProofGate asks: **where is the evidence?**
 
@@ -111,7 +111,7 @@ Tools: `verify_claims`, `make_receipt`, `verify_receipt`, `check_injection`, `ru
 - **No embedding-based guard.** This is the lexical layer; the full multilingual cascade is [`gamai-guard`](https://github.com/gamai-io/gamai-guard).
 - **No independent security audit.** Treat v0.1 as a reference implementation, not a certified product.
 - **MCP receipts are signed only when `PROOFGATE_HMAC_KEY` is set** and are rejected as unsigned otherwise. Set it in the server environment; never put the key in a client or in git.
-- **PyPI 0.2.0 is available.** Install with `pip install proofgate-runtime`.
+- **PyPI 0.3.0 is available.** Install with `pip install proofgate-runtime`.
 
 ## Design rules
 
@@ -128,6 +128,20 @@ Tools: `verify_claims`, `make_receipt`, `verify_receipt`, `check_injection`, `ru
 - [`crossnode-bench`](https://github.com/gamai-io/crossnode-bench) — claim-vs-truth benchmark. Shipped v1.4.0: honest fleet **25,600/25,600 pass, 0 false successes**; controlled liar variant 28,800 records with **400 false successes, all on the lying node** (detected). The separate 93.75% / 6.25% Slurm run is reported in `evidence-gate-runtime` and its dataset is not public yet.
 - [`evidence-gate-runtime`](https://github.com/gamai-io/evidence-gate-runtime) — fuller runtime with replay.
 - [`floor-copilot`](https://github.com/gamai-io/floor-copilot) — production case study: invoice intake with 17% VAT gate.
+
+## Ed25519 receipts (0.3.0)
+
+HMAC proves integrity to whoever shares the secret; a bank cannot verify another company's receipt with it.
+Receipts can now be signed with an SSH key and verified against an `allowed_signers` file — the same
+primitive `gama-mandate` and SIGIL use:
+
+```python
+from proofgate_runtime.receipts import make_receipt, sign_receipt_ed25519, verify_receipt
+r = sign_receipt_ed25519(make_receipt(intent, result), "~/.ssh/approver", "approver")
+verify_receipt(r, signers_path="trust/allowed_signers")   # fails closed without the file
+```
+
+What is shared with the rest of the stack, and what still is not, is in [`docs/INTEROP.md`](docs/INTEROP.md).
 
 ## v0.2 breaking change
 
