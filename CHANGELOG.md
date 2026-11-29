@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.2 — 2026-11-29
+
+- **The README contradicted itself**: the new Ed25519 section says receipts can be signed with SSH keys, while
+  "Honest status" still said "no asymmetric signatures yet". A reader checking the package would have found
+  two opposite statements about the same feature. Corrected in both places (the summary line and the status
+  list); no code change.
+
 ## 0.3.1 — 2026-11-29
 
 - **Conformance vectors** in `spec/vectors/`: a valid Ed25519 receipt, a tampered one, one signed by a key

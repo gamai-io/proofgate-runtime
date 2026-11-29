@@ -29,7 +29,8 @@ Agent says "done". ProofGate asks: **where is the evidence?**
 This package is the small, installable core of the gamAI trust layer:
 
 - **Claims** — `confirmed / refuted / unverified` per claim, fail-closed, SHA-256-bound report.
-- **Receipts** — bind an intent to a result with SHA-256 digests; optional HMAC-SHA256 signature.
+- **Receipts** — bind an intent to a result with SHA-256 digests; signed with **Ed25519 over SSH keys**
+  (verified against an `allowed_signers` file) or with HMAC-SHA256 when both sides share a secret.
 - **Guard (lite)** — fast lexical prompt-injection pre-filter. Full embedding cascade: [`gamai-guard`](https://github.com/gamai-io/gamai-guard).
 - **MCP server** — stdio JSON-RPC tools for OpenCode/Claude/MCP clients.
 - **CLI** — verify claims, make/verify receipts, check injection.
@@ -150,7 +151,8 @@ What is shared with the rest of the stack, and what still is not, is in [`docs/I
 ## Honest status
 
 - Claim verification: tested (BHS/EU/US money formats, predicates, tamper detection).
-- Receipts: SHA-256 + optional HMAC; no asymmetric signatures yet.
+- Receipts: SHA-256 + **Ed25519 (ssh-keygen, `allowed_signers`)** since 0.3.0, or optional HMAC when a
+  shared secret is acceptable. The Ed25519 path fails closed without a signers file.
 - Guard: lexical only; false negatives are expected. Measure before production use.
 - Not independently audited.
 
