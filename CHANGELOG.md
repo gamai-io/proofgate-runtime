@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.3 — 2026-11-29
+
+- Documentation only: the README banner said 0.3.0 while the package was 0.3.2. 0.3.2 itself was published
+  from the commit before that fix and its tag was then moved, so `verify_pypi` reports two differing files;
+  a published artifact cannot be repaired, only superseded. This release is that supersession.
+
 ## 0.3.2 — 2026-11-29
 
 - **The README contradicted itself**: the new Ed25519 section says receipts can be signed with SSH keys, while
