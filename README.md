@@ -25,7 +25,6 @@
 Agent says "done". ProofGate asks: **where is the evidence?**
 
 > **Start here if you are new:** [`gama-mandate`](https://pypi.org/project/gama-mandate/) — sign a business commitment, execute it once, prove it offline.
-> This package is one layer of the same stack, not an alternative to it: `gama-mandate` (commitments) · `gamai-trust` (verify claims) · `gamai-guard` (injection) · `gamai-plugins` (policy, sandbox, team) · `sigil-profile` (receipt profile over MCP/A2A) · `proofgate-runtime` (claim/receipt core) · `gama-l` (provable computation).
 
 This package is the small, installable core of the gamAI trust layer:
 
