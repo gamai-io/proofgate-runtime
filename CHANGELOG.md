@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 — 2026-11-29
+
+- Documentation only: the README now carries the same stack block as every other package in the set.
+
 ## 0.2.0 — 2026-11-05
 
 - **Breaking:** `verify_receipt()` requires a valid HMAC signature by default; use `require_signature=False`/`--allow-unsigned` only for legacy unsigned receipts.
