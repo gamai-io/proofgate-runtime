@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.9 — 2026-12-01 (documentation)
+
+- The page said **"Current release: 0.3.4"** while the package was at 0.3.8 — a number four releases stale, and a
+  hard-coded version in prose drifts by construction. Both the version line and the tagline now take the version
+  from the PyPI badge and `pyproject.toml` instead of repeating it.
+
 ## 0.3.8 — 2026-12-01 (release fix)
 
 - 0.3.7 was published from the tag's first commit and the tag was then moved after a changelog fix, so its artifact

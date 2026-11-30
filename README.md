@@ -20,7 +20,7 @@
 <!-- STACK:END -->
 
 **Evidence-first claim verification, signed receipts, and a lite injection guard for AI agents.**  
-[![PyPI](https://img.shields.io/pypi/v/proofgate-runtime.svg)](https://pypi.org/project/proofgate-runtime/) v0.3.8 · Python 3.10+ · stdlib (+ ssh-keygen for Ed25519 receipts) · Apache-2.0
+[![PyPI](https://img.shields.io/pypi/v/proofgate-runtime.svg)](https://pypi.org/project/proofgate-runtime/) Python 3.10+ · stdlib (+ ssh-keygen for Ed25519 receipts) · Apache-2.0
 
 Agent says "done". ProofGate asks: **where is the evidence?**
 
@@ -112,7 +112,9 @@ Tools: `verify_claims`, `make_receipt`, `verify_receipt`, `check_injection`, `ru
 - **No embedding-based guard.** This is the lexical layer; the full multilingual cascade is [`gamai-guard`](https://github.com/gamai-io/gamai-guard).
 - **No independent security audit.** Treat v0.1 as a reference implementation, not a certified product.
 - **MCP receipts are signed only when `PROOFGATE_HMAC_KEY` is set** and are rejected as unsigned otherwise. Set it in the server environment; never put the key in a client or in git.
-- **Current release: 0.3.4.** Install with `pip install proofgate-runtime`.
+- **Current release: see [PyPI](https://pypi.org/project/proofgate-runtime/#history).** Install with
+  `pip install proofgate-runtime`. The page used to hard-code a version and was three releases behind; the version
+  lives in `pyproject.toml` and on PyPI, never in prose.
 
 ## Design rules
 
