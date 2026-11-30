@@ -2,8 +2,8 @@
 
 ## 0.3.7 — 2026-12-01 (documentation)
 
-- The README names the case study's result file () so the one measured
-  number on the page has an artefact. Documentation only; no code change.
+- The README names the case study's result file (`case-study/realistic/RESULTS_TESSERACT.md`) so the one
+  measured number on the page has an artefact. Documentation only; no code change.
 
 ## 0.3.6 — 2026-11-30 (test fix)
 
