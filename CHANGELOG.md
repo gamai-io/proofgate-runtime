@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.5 — 2026-11-30
+
+- **Property tests over canonicalization and the chain** (`tests/test_canonical_properties.py`, 6 tests, fixed
+  seed): key order never changes the bytes; the same object hashes identically under three PYTHONHASHSEEDs; no
+  two values in a 100-value population share a hash; a lone surrogate is refused instead of crashing the
+  encoder; every receipt field is covered by the hash; and any single edit in a four-receipt chain breaks it.
+  Before this, canonicalization had example tests only.
+- The repository description said "ProofGate Runtime v0.2" while the package was 0.3.4 — corrected on GitHub.
+
 ## 0.3.4 — 2026-11-30
 
 - Documentation only: the page said "PyPI 0.3.0 is available" while 0.3.3 was published, and a section still
