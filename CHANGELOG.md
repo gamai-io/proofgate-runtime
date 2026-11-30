@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.4 — 2026-11-30
+
+- Documentation only: the page said "PyPI 0.3.0 is available" while 0.3.3 was published, and a section still
+  read "What v0.1 does not do" — two version numbers that had not moved with the package. No code change.
+
 ## 0.3.3 — 2026-11-29
 
 - Documentation only: the README banner said 0.3.0 while the package was 0.3.2. 0.3.2 itself was published

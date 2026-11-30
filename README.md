@@ -20,7 +20,7 @@
 <!-- STACK:END -->
 
 **Evidence-first claim verification, signed receipts, and a lite injection guard for AI agents.**  
-[![PyPI](https://img.shields.io/pypi/v/proofgate-runtime.svg)](https://pypi.org/project/proofgate-runtime/) v0.3.3 · Python 3.10+ · stdlib (+ ssh-keygen for Ed25519 receipts) · Apache-2.0
+[![PyPI](https://img.shields.io/pypi/v/proofgate-runtime.svg)](https://pypi.org/project/proofgate-runtime/) v0.3.4 · Python 3.10+ · stdlib (+ ssh-keygen for Ed25519 receipts) · Apache-2.0
 
 Agent says "done". ProofGate asks: **where is the evidence?**
 
@@ -106,13 +106,13 @@ Add to an MCP client (OpenCode, Claude Desktop, etc.):
 
 Tools: `verify_claims`, `make_receipt`, `verify_receipt`, `check_injection`, `runtime_info`.
 
-## What v0.1 does not do (yet)
+## What this does not do (yet)
 
-- **No anchor/lease service.** That is [`sigil`](https://github.com/gamai-io/sigil) (grants, receipts, anchor, MCP middleware). ProofGate v0.1 is the local verification core.
+- **No anchor/lease service.** That is [`sigil`](https://github.com/gamai-io/sigil) (grants, receipts, anchor, MCP middleware). ProofGate is the local verification core.
 - **No embedding-based guard.** This is the lexical layer; the full multilingual cascade is [`gamai-guard`](https://github.com/gamai-io/gamai-guard).
 - **No independent security audit.** Treat v0.1 as a reference implementation, not a certified product.
 - **MCP receipts are signed only when `PROOFGATE_HMAC_KEY` is set** and are rejected as unsigned otherwise. Set it in the server environment; never put the key in a client or in git.
-- **PyPI 0.3.0 is available.** Install with `pip install proofgate-runtime`.
+- **Current release: 0.3.4.** Install with `pip install proofgate-runtime`.
 
 ## Design rules
 
@@ -130,7 +130,7 @@ Tools: `verify_claims`, `make_receipt`, `verify_receipt`, `check_injection`, `ru
 - [`evidence-gate-runtime`](https://github.com/gamai-io/evidence-gate-runtime) — fuller runtime with replay.
 - [`floor-copilot`](https://github.com/gamai-io/floor-copilot) — production case study: invoice intake with 17% VAT gate.
 
-## Ed25519 receipts (0.3.0)
+## Ed25519 receipts (since 0.3.0)
 
 HMAC proves integrity to whoever shares the secret; a bank cannot verify another company's receipt with it.
 Receipts can now be signed with an SSH key and verified against an `allowed_signers` file — the same
