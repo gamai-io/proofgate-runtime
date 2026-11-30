@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.8 — 2026-12-01 (release fix)
+
+- 0.3.7 was published from the tag's first commit and the tag was then moved after a changelog fix, so its artifact
+  carries the mangled line and `verify_pypi` reports two differing files. This is the third time this exact mistake
+  has been made in the portfolio (mandate 1.0.41, proofgate 0.3.2, now 0.3.7); the rule stands: **a tag a workflow
+  has run on is never moved**, a correction is a new version.
+
 ## 0.3.7 — 2026-12-01 (documentation)
 
 - The README names the case study's result file (`case-study/realistic/RESULTS_TESSERACT.md`) so the one
