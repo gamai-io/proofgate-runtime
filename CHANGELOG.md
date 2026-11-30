@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.6 — 2026-11-30 (test fix)
+
+- **0.3.5 shipped tests that could not run in this project's CI.** They imported `pytest`, while the workflow runs
+  `python -m unittest discover` without pytest installed, so both 3.10 and 3.11 jobs failed at import. The same
+  six property tests are now plain `unittest` and run in both. 0.3.5 stays published — its artifact is fine, its
+  tag's CI was red — and this release supersedes it, because a tag is not something to move.
+
 ## 0.3.5 — 2026-11-30
 
 - **Property tests over canonicalization and the chain** (`tests/test_canonical_properties.py`, 6 tests, fixed
