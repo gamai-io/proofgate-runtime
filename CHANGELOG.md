@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.7 — 2026-12-01 (documentation)
+
+- The README names the case study's result file () so the one measured
+  number on the page has an artefact. Documentation only; no code change.
+
 ## 0.3.6 — 2026-11-30 (test fix)
 
 - **0.3.5 shipped tests that could not run in this project's CI.** They imported `pytest`, while the workflow runs

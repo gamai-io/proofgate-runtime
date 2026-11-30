@@ -20,7 +20,7 @@
 <!-- STACK:END -->
 
 **Evidence-first claim verification, signed receipts, and a lite injection guard for AI agents.**  
-[![PyPI](https://img.shields.io/pypi/v/proofgate-runtime.svg)](https://pypi.org/project/proofgate-runtime/) v0.3.6 · Python 3.10+ · stdlib (+ ssh-keygen for Ed25519 receipts) · Apache-2.0
+[![PyPI](https://img.shields.io/pypi/v/proofgate-runtime.svg)](https://pypi.org/project/proofgate-runtime/) v0.3.7 · Python 3.10+ · stdlib (+ ssh-keygen for Ed25519 receipts) · Apache-2.0
 
 Agent says "done". ProofGate asks: **where is the evidence?**
 
