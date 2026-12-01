@@ -113,7 +113,7 @@ control that refuses to promote an unevidenced claim, and the status words are i
 mapping of intent, not a compliance claim — nothing here is assessed against NIST or any certification.
 
 
-- **No anchor/lease service.** That is [`sigil`](https://github.com/gamai-io/sigil) (grants, receipts, anchor, MCP middleware). ProofGate is the local verification core.
+- **No anchor/lease service.** That is [`sigil`](https://github.com/gamai-io/sigil-profile) (grants, receipts, anchor, MCP middleware). ProofGate is the local verification core.
 - **No embedding-based guard.** This is the lexical layer; the full multilingual cascade is [`gamai-guard`](https://github.com/gamai-io/gamai-guard).
 - **It cannot see work an agent never claimed.** A silent omission produces no claim, so there is nothing to refute and the report is all-`confirmed`: absence of a claim is not evidence of success.
 - **No independent security audit.** Treat v0.1 as a reference implementation, not a certified product.
@@ -140,7 +140,7 @@ returns when nothing in the trajectory said `ok:true`.
 
 ## Related
 
-- [`sigil`](https://github.com/gamai-io/sigil) — proof-carrying execution: grants, receipts, anchor, conformance.
+- [`sigil`](https://github.com/gamai-io/sigil-profile) — proof-carrying execution: grants, receipts, anchor, conformance.
 - [`gamai-guard`](https://github.com/gamai-io/gamai-guard) — multilingual prompt-injection cascade.
 - [`crossnode-bench`](https://github.com/gamai-io/crossnode-bench) — claim-vs-truth benchmark. Shipped v1.4.0: honest fleet **25,600/25,600 pass, 0 false successes**; controlled liar variant 28,800 records with **400 false successes, all on the lying node** (detected). The separate 93.75% / 6.25% Slurm run is reported in `evidence-gate-runtime` and its dataset is not public yet.
 - [`evidence-gate-runtime`](https://github.com/gamai-io/evidence-gate-runtime) — fuller runtime with replay.
