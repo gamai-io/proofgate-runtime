@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.10 — 2026-12-01 (documentation)
+
+- `docs/CASE_NOTES.md`: public incident claims and the status this runtime assigns to them. The Government of
+  Canada statement of 2026-11-30 (activity it attributes to "malicious cyber threat actors using AI-enabled
+  tools") is `unverified`: no indicators, no sample, no per-record evidence — the same status this package returns
+  when nothing in a trajectory said `ok:true`. Documentation only; no code change.
+
 ## 0.3.9 — 2026-12-01 (documentation)
 
 - The page said **"Current release: 0.3.4"** while the package was at 0.3.8 — a number four releases stale, and a

@@ -116,6 +116,14 @@ Tools: `verify_claims`, `make_receipt`, `verify_receipt`, `check_injection`, `ru
   `pip install proofgate-runtime`. The page used to hard-code a version and was three releases behind; the version
   lives in `pyproject.toml` and on PyPI, never in prose.
 
+## Public incidents are claims, not evidence
+
+When a government or a company says its network was breached, that sentence has an author and a date but
+usually no evidence bundle. [`docs/CASE_NOTES.md`](docs/CASE_NOTES.md) records such cases and the status this
+runtime assigns — the Government of Canada statement of 30 November 2026 is `unverified`, because it
+publishes no indicators, no sample and no per-record evidence, and `unverified` is exactly what this package
+returns when nothing in the trajectory said `ok:true`.
+
 ## Design rules
 
 1. **Fail closed** — missing or malformed evidence is `unverified`, never `confirmed`.
