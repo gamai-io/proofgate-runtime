@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.12 — 2026-12-01 (forgery)
+
+- **Verification trusted a subprocess exit code.** `ssh-keygen` resolved through `PATH`; a two-line fake binary
+  that exits 0 turned every string into a valid signature and received the private key during signing
+  (reproduced). The SSHSIG blob is now verified in process (`proofgate_runtime/sshverify.py`), the binary is an
+  absolute path (`/usr/bin/ssh-keygen`, `PROOFGATE_SSH_KEYGEN` override must be absolute) and runs with a
+  scrubbed environment. The subprocess remains only for what it is good at.
+
 ## 0.3.11 — 2026-12-01 (claims)
 
 - "What this does not do" now states the gap that matters most: it cannot see work an agent never claimed, so a
