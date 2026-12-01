@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.11 — 2026-12-01 (claims)
+
+- "What this does not do" now states the gap that matters most: it cannot see work an agent never claimed, so a
+  silent omission produces no claim and the report is all-`confirmed`.
+- The page names the nearest NIST AI 600-1 risk (Confabulation) as a vocabulary, not a compliance claim.
+
 ## 0.3.10 — 2026-12-01 (documentation)
 
 - `docs/CASE_NOTES.md`: public incident claims and the status this runtime assigns to them. The Government of

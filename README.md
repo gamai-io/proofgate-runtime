@@ -108,8 +108,14 @@ Tools: `verify_claims`, `make_receipt`, `verify_receipt`, `check_injection`, `ru
 
 ## What this does not do (yet)
 
+**Where this sits in the standards.** The nearest named risk is NIST AI 600-1 *Confabulation*: this package is the
+control that refuses to promote an unevidenced claim, and the status words are its whole vocabulary. That is a
+mapping of intent, not a compliance claim — nothing here is assessed against NIST or any certification.
+
+
 - **No anchor/lease service.** That is [`sigil`](https://github.com/gamai-io/sigil) (grants, receipts, anchor, MCP middleware). ProofGate is the local verification core.
 - **No embedding-based guard.** This is the lexical layer; the full multilingual cascade is [`gamai-guard`](https://github.com/gamai-io/gamai-guard).
+- **It cannot see work an agent never claimed.** A silent omission produces no claim, so there is nothing to refute and the report is all-`confirmed`: absence of a claim is not evidence of success.
 - **No independent security audit.** Treat v0.1 as a reference implementation, not a certified product.
 - **MCP receipts are signed only when `PROOFGATE_HMAC_KEY` is set** and are rejected as unsigned otherwise. Set it in the server environment; never put the key in a client or in git.
 - **Current release: see [PyPI](https://pypi.org/project/proofgate-runtime/#history).** Install with
