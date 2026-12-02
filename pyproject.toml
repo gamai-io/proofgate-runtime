@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "proofgate-runtime"
-version = "0.3.12"
+version = "0.3.13"
 description = "Evidence-first claim verification, signed receipts, lite injection guard and MCP server (stdlib only)."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -21,6 +21,10 @@ classifiers = [
 Homepage = "https://gamai.io"
 Repository = "https://github.com/gamai-io/proofgate-runtime"
 Issues = "https://github.com/gamai-io/proofgate-runtime/issues"
+
+Writing = "https://dev.to/renatoschustdot"
+X = "https://x.com/gamai_io"
+Site = "https://gamai.io"
 
 [project.scripts]
 proofgate = "proofgate_runtime.cli:main"

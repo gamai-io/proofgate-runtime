@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.13 — 2026-12-03
+
+- Metadata only: PyPI project links now include the writing (dev.to), X and the site.
+  No code change; numbers identical to 0.3.12. Published through the API-token workflow, so this
+  version carries no PEP 740 attestation; 0.3.12 remains the attested build.
+
 ## 0.3.12 — 2026-12-01 (forgery)
 
 - **Verification trusted a subprocess exit code.** `ssh-keygen` resolved through `PATH`; a two-line fake binary
