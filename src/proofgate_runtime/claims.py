@@ -178,7 +178,15 @@ def evaluate(claim: dict) -> dict:
             else:
                 ok = sha256_text(obs) == sha256_text(exp)
         elif predicate == "rc_zero":
-            ok = int(observed) == 0
+            # RC_ZERO_INT_V1 (2026-12-03): int(False) == 0, so a boolean failure was accepted as success.
+            # A bool is never an exit code; anything non-integral is unverified, not confirmed.
+            if isinstance(observed, bool):
+                raise EvidenceError("rc_zero needs an integer exit code, got a boolean")
+            try:
+                code = int(str(observed).strip()) if isinstance(observed, str) else int(observed)
+            except (TypeError, ValueError):
+                raise EvidenceError("rc_zero needs an integer exit code")
+            ok = code == 0
         elif predicate == "contains":
             if _missing(expected):
                 raise EvidenceError("empty expected substring")

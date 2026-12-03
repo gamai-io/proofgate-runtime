@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "proofgate-runtime"
-version = "0.3.13"
+version = "0.3.14"
 description = "Evidence-first claim verification, signed receipts, lite injection guard and MCP server (stdlib only)."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -16,6 +16,10 @@ classifiers = [
   "License :: OSI Approved :: Apache Software License",
   "Operating System :: OS Independent",
 ]
+
+[project.optional-dependencies]
+# Ed25519 attestation is optional; the core stays stdlib-only.
+ed25519 = ["cryptography>=42"]
 
 [project.urls]
 Homepage = "https://gamai.io"

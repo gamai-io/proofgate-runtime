@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.14 — 2026-12-03
+
+- **`rc_zero` no longer accepts a boolean.** `int(False) == 0`, so a claim `{"predicate": "rc_zero",
+  "observed": false}` was **confirmed** - a failure reported as success, which is the one thing this package
+  exists to prevent. A bool is now `unverified` with a stated reason; `0` and `"0"` still pass.
+- **`check_attested_ed25519`** (new, optional extra `[ed25519]`): verify a claim against an Ed25519 signature
+  and a public key supplied by the verifier, so the private key never enters the verifier's process. The
+  signature covers the canonical claim without its `attestation` field, so changing any observed value
+  invalidates it. `cryptography` is imported lazily; the core stays stdlib-only.
+- **`__version__`** was `0.2.1` while PyPI served `0.3.13`; it now matches `pyproject.toml`, with a test.
+
 ## 0.3.13 — 2026-12-03
 
 - Metadata only: PyPI project links now include the writing (dev.to), X and the site.
