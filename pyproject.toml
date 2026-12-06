@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "proofgate-runtime"
-version = "0.3.15"
+version = "0.3.14"
 description = "Evidence-first claim verification, signed receipts, lite injection guard and MCP server (stdlib only)."
 readme = "README.md"
 requires-python = ">=3.10"

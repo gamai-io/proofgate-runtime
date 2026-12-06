@@ -1,11 +1,5 @@
 # Changelog
 
-## 0.3.15 — 2026-12-06
-
-- First release built by the tag workflow; the files on PyPI carry a PEP 740 attestation naming
-  this repository and commit. 0.3.14 was uploaded without one.
-
-
 ## 0.3.14 — 2026-12-03
 
 - **`rc_zero` no longer accepts a boolean.** `int(False) == 0`, so a claim `{"predicate": "rc_zero",
