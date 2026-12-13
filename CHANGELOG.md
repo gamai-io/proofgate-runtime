@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.16 — 2026-12-13
+
+- README carries `mcp-name: io.github.gamai-io/proofgate-runtime`, the line the official MCP registry
+  checks against the PyPI package before it accepts an entry. No code change.
+
+
 ## 0.3.14 — 2026-12-03
 
 - **`rc_zero` no longer accepts a boolean.** `int(False) == 0`, so a claim `{"predicate": "rc_zero",

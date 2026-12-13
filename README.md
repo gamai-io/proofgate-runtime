@@ -175,3 +175,6 @@ What is shared with the rest of the stack, and what still is not, is in [`docs/I
 ## License
 
 Apache-2.0. `claims.py` is extracted from [`gamai-io/gamai-trust`](https://github.com/gamai-io/gamai-trust) (Apache-2.0), with the BHS/EU/US number parser fix.
+
+<!-- registry ownership: the MCP registry checks this line against the PyPI package -->
+mcp-name: io.github.gamai-io/proofgate-runtime
