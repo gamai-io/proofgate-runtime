@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.17 — 2026-12-13
+
+- **Release artefacts are signed and anchored, not only attested.** A `sign` job after publish writes keyless
+  Sigstore bundles and stamps `SHA256SUMS` into the public OpenTimestamps calendars, so the digests exist in a
+  Bitcoin block next to the PEP 740 provenance statement.
+
+
 ## 0.3.16 — 2026-12-13
 
 - README carries `mcp-name: io.github.gamai-io/proofgate-runtime`, the line the official MCP registry
